@@ -62,6 +62,19 @@ spy_ideas = {
 
 	ai_will_do = {
 		factor = 0.75
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = spy_offence
+				value = 0.2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_spy_trigger = yes
+		}
 	}
 }
 
@@ -134,6 +147,19 @@ influence_ideas = {
 		modifier = {
 			factor = 10
 			ynnic_iosahar = 1	#Anbennar - Iosahar overlords incentivised
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = diplomatic_reputation
+				value = 2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_influence_trigger = yes
 		}
 	}
 }
@@ -1006,6 +1032,15 @@ assimilation0 = {
 			factor = 0
 			NOT = { is_year = 1480 }
 		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = charismatic_negotiator_personality
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_assimilation_trigger = yes
+		}
 	}
 }
 
@@ -1071,6 +1106,11 @@ gesellschaft0 = {
 			factor = 0
 			has_country_modifier = monstrous_nation
 		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_gesellschaft_trigger = yes
+		}
 	}
 }
 
@@ -1133,6 +1173,15 @@ propaganda0 = {
 			factor = 0
 			has_country_modifier = monstrous_nation
 		}
+		modifier = {
+			factor = 1.5
+			NOT = { prestige = 0 }
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_propaganda_trigger = yes
+		}
 	}
 }
 
@@ -1193,6 +1242,11 @@ nationalismus0 = {
 		modifier = {
 			factor = 0
 			NOT = { is_year = 1600 }
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_nationalismus_trigger = yes
 		}
 	}
 }

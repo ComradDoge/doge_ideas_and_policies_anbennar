@@ -70,6 +70,11 @@ innovativeness_ideas = {
 				in_golden_age = yes 	
 			}
 		}
+		# Mage rulers fund their own studies
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = mage_personality
+		}
 	}
 }
 
@@ -407,6 +412,11 @@ administrative_ideas = {
 				governing_capacity_percentage = 0.9
 			}
 		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_administrative_trigger = yes
+		}
 	}
 }
 # HUMANIST IDEAS
@@ -495,6 +505,19 @@ humanist_ideas = {
 		modifier = {
 			factor = 1.1 
 			national_focus = ADM 
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = tolerance_heathen
+				value = 2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_humanist_trigger = yes
 		}
 	}
 }
@@ -627,6 +650,37 @@ justiz0 = {
 			factor = 0
 			has_country_modifier = monstrous_nation
 		}
+		modifier = {
+			factor = 2.5
+			OR = {
+				ruler_has_personality = just_personality
+				ruler_has_personality = lawgiver_personality
+			}
+		}
+		# Meritocracy
+		modifier = {
+			factor = 2.0
+			is_emperor_of_china = yes
+		}
+		# Tolerance
+		modifier = {
+			factor = 1.5
+			NOT = { religious_unity = 0.75 }
+		}
+		# Cheaper annexation
+		modifier = {
+			factor = 1.5
+			num_of_non_tributary_subjects = 2
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 2
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_justiz_trigger = yes
+		}
 	}
 }
 
@@ -692,6 +746,15 @@ entwicklung0 = {
 				value = 0.3
 			}
 		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = industrious_personality
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_entwicklung_trigger = yes
+		}
 	}
 }
 
@@ -753,6 +816,35 @@ gesundheit0 = {
 				which = idea_cost 
 				value = 0.2
 			}
+		}
+		modifier = {
+			factor = 2.5
+			OR = {
+				ruler_has_personality = kind_hearted_personality
+				ruler_has_personality = benevolent_personality
+			}
+		}
+		# Tropical diseases
+		modifier = {
+			factor = 1.5
+			capital_scope = { has_climate = tropical }
+		}
+		modifier = {
+			factor = 2.0
+			average_unrest = 3
+		}
+		modifier = {
+			factor = 1.5
+			war_exhaustion = 5
+		}
+		modifier = {
+			factor = 1.5
+			NOT = { manpower_percentage = 0.25 }
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_gesundheit_trigger = yes
 		}
 	}
 }
@@ -854,6 +946,11 @@ monarchie0 = {
 		modifier = { 
 			factor = 1.25
 			has_idea_group = generalstab0 
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_monarchie_trigger = yes
 		}
 	}
 }
@@ -1030,6 +1127,11 @@ theocracy0 = {
 			factor = 1.25
 			personality = ai_militarist 
 		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_theocracy_trigger = yes
+		}
 	}
 }
 
@@ -1095,6 +1197,11 @@ horde0 = {
 
 	ai_will_do = {
 		factor = 4.0
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_horde_trigger = yes
+		}
 	}
 }
 
@@ -1155,7 +1262,7 @@ trademanagement0 = {
 		factor = 0.5
 		modifier = {
 			factor = 0
-			NOT = { num_of_cities = 20 }
+			NOT = { num_of_cities = 10 }
 			NOT = { has_government_attribute = is_merchant_republic }
 		}
 		modifier = {
@@ -1182,6 +1289,32 @@ trademanagement0 = {
 				has_idea_group = stateaffairs0
 				has_idea_group = economic_ideas
 			}
+		}
+		modifier = {
+			factor = 2.5
+			ruler_has_personality = entrepreneur_personality
+		}
+		# Caravan trade, mostly useless on the coast
+		modifier = {
+			factor = 2.5
+			home_trade_node = { is_inland_trade_node_province = yes }
+		}
+		modifier = {
+			factor = 1.5
+			any_owned_province = { province_has_center_of_trade_of_level = 2 }
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = trade_efficiency
+				value = 0.15
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_trademanagement_trigger = yes
 		}
 	}
 }
@@ -1256,6 +1389,11 @@ zentra0 = {
 			factor = 1.25
 			governing_capacity_percentage = 0.8
 		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_zentra_trigger = yes
+		}
 	}
 }
 
@@ -1325,6 +1463,15 @@ dezentra0 = {
 		modifier = { 
 			factor = 1.5
 			governing_capacity_percentage = 0.8
+		}
+		modifier = {
+			factor = 1.5
+			governing_capacity_percentage = 0.9
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_dezentra_trigger = yes
 		}
 	}
 }
@@ -1400,6 +1547,15 @@ stateaffairs0 = {
 				has_idea_group = gesellschaft0
 				has_idea_group = offensive_ideas
 			}
+		}
+		modifier = {
+			factor = 1.5
+			corruption = 2
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_stateaffairs_trigger = yes
 		}
 	}
 }

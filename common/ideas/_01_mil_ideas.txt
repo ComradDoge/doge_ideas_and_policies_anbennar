@@ -51,7 +51,7 @@ quality_ideas = {
 	}
 
 	ai_will_do = {
-		factor = 4
+		factor = 3.5
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -107,6 +107,11 @@ quality_ideas = {
 				}
 			}
 			
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_quality_trigger = yes
 		}
 	}
 }
@@ -195,6 +200,11 @@ quantity_ideas = {
 		#		has_idea_group = 
 		#	}
 		#}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_quantity_trigger = yes
+		}
 	}
 }
 
@@ -244,7 +254,7 @@ offensive_ideas = {
 	}
 
 	ai_will_do = {
-		factor = 4
+		factor = 3.5
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -341,7 +351,7 @@ defensive_ideas = {
 	}
 
 	ai_will_do = {
-		factor = 2.5
+		factor = 4
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -453,6 +463,18 @@ generalstab0 = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
 		}
+		modifier = {
+			factor = 2.0
+			OR = {
+				ruler_has_personality = tactical_genius_personality
+				ruler_has_personality = martial_educator_personality
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_generalstab_trigger = yes
+		}
 	}
 }
 
@@ -526,6 +548,23 @@ stehendesheer0 = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
 		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = strict_personality
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = discipline
+				value = 0.05
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_stehendesheer_trigger = yes
+		}
 	}
 }
 
@@ -587,10 +626,27 @@ wehrpflicht0 = {
 	}
 
 	ai_will_do = {
-		factor = 3
+		factor = 3.5
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
+		}
+		modifier = {
+			factor = 1.5
+			NOT = { manpower_percentage = 0.25 }
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = global_manpower_modifier
+				value = 0.2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_wehrpflicht_trigger = yes
 		}
 	}
 }
@@ -710,6 +766,27 @@ waffenqualitat0 = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
 		}
+		# Local smiths
+		modifier = {
+			factor = 1.5
+			num_of_owned_provinces_with = {
+				value = 3
+				trade_goods = iron
+			}
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = infantry_power
+				value = 0.15
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_waffenqualitat_trigger = yes
+		}
 	}
 }
 
@@ -774,7 +851,7 @@ festung0 = {
 
 
 	ai_will_do = {
-		factor = 1
+		factor = 2
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -802,6 +879,33 @@ festung0 = {
 			OR = {
 				has_idea_group = defensive_ideas
 			}
+		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = careful_personality
+		}
+		# Mountain strongholds
+		modifier = {
+			factor = 1.5
+			capital_scope = {
+				OR = {
+					has_terrain = mountain
+					has_terrain = highlands
+				}
+			}
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = defensiveness
+				value = 0.2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_festung_trigger = yes
 		}
 	}
 }
@@ -862,6 +966,27 @@ kriegsproduktion0 = {
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
+		}
+		# Cannon foundries
+		modifier = {
+			factor = 1.5
+			num_of_owned_provinces_with = {
+				value = 3
+				trade_goods = copper
+			}
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = land_morale
+				value = 0.15
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_kriegsproduktion_trigger = yes
 		}
 	}
 }
@@ -927,6 +1052,23 @@ logistics0 = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
 		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = conqueror_personality
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = siege_ability
+				value = 0.1
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_logistics_trigger = yes
+		}
 	}
 }
 
@@ -983,10 +1125,23 @@ militarismus0 = {
 	}
 
 	ai_will_do = {
-		factor = 3
+		factor = 4
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = land_forcelimit_modifier
+				value = 0.2
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_militarismus_trigger = yes
 		}
 	}
 }
@@ -1046,7 +1201,7 @@ shock0 = {
 	}
 
 	ai_will_do = {
-		factor = 1
+		factor = 2
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -1064,6 +1219,27 @@ shock0 = {
 				which = cavalry_power 
 				value = 0.5
 			}
+		}
+		modifier = {
+			factor = 2.0
+			ruler_has_personality = bold_fighter_personality
+		}
+		modifier = {
+			factor = 1.5
+			has_country_modifier = monstrous_nation
+		}
+		# Plays to its strengths, mostly from national ideas
+		modifier = {
+			factor = 2.0
+			has_global_modifier_value = {
+				which = shock_damage
+				value = 0.1
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_shock_trigger = yes
 		}
 	}
 }
@@ -1142,6 +1318,11 @@ fire0 = {
 				which = artillery_power 
 				value = 0.3
 			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_fire_trigger = yes
 		}
 	}
 }

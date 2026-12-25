@@ -2786,16 +2786,30 @@ religious_ideas = {
 			has_idea_group = humanist_ideas
 		}
 		modifier = {
-			factor = 1.25
-			NOT = { religious_unity = 0.5 }
+			factor = 0
+			tag = R62 # The Command, godlost
+		}
+		modifier = {
+			factor = 1.33
+			NOT = { religious_unity = 0.9 }
+		}
+		modifier = {
+			factor = 1.4
+			NOT = { religious_unity = 0.8 }
+		}
+		modifier = {
+			factor = 2.25
+			NOT = { religious_unity = 0.7 }
 		}
 		modifier = {
 			factor = 0.5
 			personality = ai_diplomat
 		}
+		# Nobody left to convert
 		modifier = {
-			factor = 0.1
-			religious_unity = 0.95 
+			factor = 0.5
+			religious_unity = 0.95
+			NOT = { has_border_with_religious_enemy = yes }
 		}
 		modifier = {
 			factor = 0.25
@@ -2808,6 +2822,57 @@ religious_ideas = {
 		modifier = {
 			factor = 0.5
 			NOT = { monthly_adm = 7 }
+		}
+		modifier = {
+			factor = 2.5
+			OR = {
+				ruler_has_personality = pious_personality
+				ruler_has_personality = zealot_personality
+				ruler_has_personality = righteous_personality
+			}
+		}
+		modifier = {
+			factor = 0.5
+			OR = {
+				ruler_has_personality = tolerant_personality
+				ruler_has_personality = free_thinker_personality
+			}
+		}
+		modifier = {
+			factor = 1.5
+			government = theocracy
+		}
+		modifier = {
+			factor = 2.0
+			is_defender_of_faith = yes
+		}
+		modifier = {
+			factor = 1.5
+			has_border_with_religious_enemy = yes
+		}
+		modifier = {
+			factor = 1.25
+			any_rival_country = {
+				NOT = { religion = ROOT }
+			}
+		}
+		# Cheaper stability
+		modifier = {
+			factor = 1.5
+			NOT = { stability = 1 }
+		}
+		# Foreign cultures
+		modifier = {
+			factor = 1.5
+			num_of_owned_provinces_with = {
+				value = 5
+				has_owner_accepted_culture = no
+			}
+		}
+		#SETTING
+		modifier = {
+			factor = 3.0
+			dst_ai_likes_religious_trigger = yes
 		}
 	}
 }

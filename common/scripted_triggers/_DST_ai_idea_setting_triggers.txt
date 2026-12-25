@@ -1,0 +1,163 @@
+# Countries, cultures and religions with a taste for an idea group.
+# The AI weighs that group x3 (see ai_will_do in common/ideas/_01_*_ideas.txt). Matching several lines still counts once.
+# Only the obvious ones are filled in. To add one, replace "always = no" with an OR of tag, primary_culture, culture_group or religion.
+
+dst_ai_likes_quality_trigger = {
+	always = no
+}
+
+dst_ai_likes_quantity_trigger = {
+	OR = {
+		culture_group = goblin
+	}
+}
+
+dst_ai_likes_generalstab_trigger = {
+	OR = {
+		culture_group = hobgoblin
+	}
+}
+
+dst_ai_likes_stehendesheer_trigger = {
+	always = no
+}
+
+dst_ai_likes_wehrpflicht_trigger = {
+	always = no
+}
+
+dst_ai_likes_waffenqualitat_trigger = {
+	OR = {
+		culture_group = dwarven
+	}
+}
+
+dst_ai_likes_festung_trigger = {
+	OR = {
+		culture_group = dwarven
+	}
+}
+
+dst_ai_likes_kriegsproduktion_trigger = {
+	OR = {
+		culture_group = gnomish
+		culture_group = mechanim
+	}
+}
+
+dst_ai_likes_logistics_trigger = {
+	always = no
+}
+
+dst_ai_likes_militarismus_trigger = {
+	OR = {
+		culture_group = hobgoblin
+	}
+}
+
+dst_ai_likes_shock_trigger = {
+	OR = {
+		culture_group = centaur
+		culture_group = orcish
+		culture_group = ogre
+		culture_group = giantkind
+	}
+}
+
+dst_ai_likes_fire_trigger = {
+	OR = {
+		culture_group = gnomish
+	}
+}
+
+dst_ai_likes_administrative_trigger = {
+	OR = {
+		tag = Z01 # Empire of Anbennar
+	}
+}
+
+dst_ai_likes_religious_trigger = {
+	OR = {
+		tag = S61 # Ibekisedara, holy war
+		religion = corinite # darkness must be rooted out
+		religion = the_jadd # spread by conquest and conversion
+		religion = great_dookan # zealous offshoot of the Old Dookan
+		religion = dalcabba # zealous about spreading the faith
+	}
+}
+
+dst_ai_likes_humanist_trigger = {
+	always = no
+}
+
+dst_ai_likes_justiz_trigger = {
+	OR = {
+		tag = Z01 # Empire of Anbennar
+	}
+}
+
+dst_ai_likes_gesundheit_trigger = {
+	always = no
+}
+
+dst_ai_likes_trademanagement_trigger = {
+	always = no
+}
+
+dst_ai_likes_entwicklung_trigger = {
+	always = no
+}
+
+dst_ai_likes_stateaffairs_trigger = {
+	always = no
+}
+
+dst_ai_likes_zentra_trigger = {
+	always = no
+}
+
+dst_ai_likes_dezentra_trigger = {
+	always = no
+}
+
+dst_ai_likes_monarchie_trigger = {
+	always = no
+}
+
+dst_ai_likes_theocracy_trigger = {
+	OR = {
+		tag = Z97 # Ravelian State
+	}
+}
+
+dst_ai_likes_horde_trigger = {
+	OR = {
+		culture_group = centaur
+	}
+}
+
+dst_ai_likes_spy_trigger = {
+	always = no
+}
+
+dst_ai_likes_influence_trigger = {
+	always = no
+}
+
+dst_ai_likes_assimilation_trigger = {
+	always = no
+}
+
+dst_ai_likes_gesellschaft_trigger = {
+	OR = {
+		culture_group = gnomish
+	}
+}
+
+dst_ai_likes_propaganda_trigger = {
+	always = no
+}
+
+dst_ai_likes_nationalismus_trigger = {
+	always = no
+}
