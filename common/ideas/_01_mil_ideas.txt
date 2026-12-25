@@ -458,7 +458,7 @@ generalstab0 = {
 
 
 	ai_will_do = {
-		factor = 4
+		factor = 4.5
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
@@ -626,7 +626,7 @@ wehrpflicht0 = {
 	}
 
 	ai_will_do = {
-		factor = 3.5
+		factor = 4.0
 		modifier = {
 			factor = 0
 			NOT = { mil_tech = 4 } # To make AI prioritise the tech
